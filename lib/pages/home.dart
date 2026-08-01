@@ -2,6 +2,7 @@ import 'package:animations/animations.dart';
 import 'package:flutter/material.dart';
 
 import '../pages/archive_page.dart';
+import '../pages/discovery_page.dart';
 import '../pages/search_page.dart';
 import '../redux/app_state.dart';
 import '../redux/selectors.dart';
@@ -33,12 +34,12 @@ class Home extends StatelessWidget {
       appBar: AppBar(
         title: Text(AppConstants.appNameHomePage),
         actions: [
-          /*  IconButton(
-                icon: const Icon(Icons.search_outlined),
-                onPressed: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => const SearchPage()));
-                },
-              ), */
+          IconButton(
+            icon: const Icon(Icons.trending_up_outlined),
+            onPressed: () {
+              Navigator.push(context, MaterialPageRoute(builder: (context) => const DiscoveryPage()));
+            },
+          ),
           PopupMenuButton<int>(
             icon: const Icon(Icons.more_vert_outlined),
             color: Theme.of(context).colorScheme.surfaceContainerHigh,
@@ -47,9 +48,9 @@ class Home extends StatelessWidget {
                 value: 3,
                 child: Row(
                   children: [
-                    Icon(Icons.add_outlined, size: 20, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                    Icon(Icons.search_outlined, size: 20, color: Theme.of(context).colorScheme.onSurfaceVariant),
                     const SizedBox(width: 12),
-                    const Text('Add'),
+                    const Text('Search'),
                   ],
                 ),
               ),

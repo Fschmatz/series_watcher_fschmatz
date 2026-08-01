@@ -223,7 +223,7 @@ class _TvShowCardState extends State<TvShowCard> with AutomaticKeepAliveClientMi
                         ],
                         ListTile(
                           leading: Icon(tvShow.isArchived ? Icons.unarchive_outlined : Icons.archive_outlined),
-                          title: Text(tvShow.isArchived ? 'Unarchive series' : 'Archive series'),
+                          title: Text(tvShow.isArchived ? 'Unarchive show' : 'Archive show'),
                           onTap: () {
                             if (tvShow.id != null) {
                               final msg = tvShow.isArchived ? 'Series unarchived' : 'Series archived';
