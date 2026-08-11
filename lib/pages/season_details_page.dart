@@ -8,6 +8,7 @@ import '../redux/actions.dart';
 import '../redux/app_state.dart';
 import '../widget/episode_tile.dart';
 import '../widget/watching_progress_card.dart';
+import '../util/theme_extension.dart';
 
 class SeasonDetailsPage extends StatefulWidget {
   final int tvShowId;
@@ -76,15 +77,13 @@ class _SeasonDetailsPageState extends State<SeasonDetailsPage> {
                         children: [
                           Container(
                             padding: const EdgeInsets.all(24),
-                            decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainerLow, shape: BoxShape.circle),
-                            child: Icon(Icons.movie_filter_outlined, size: 64, color: Theme.of(context).colorScheme.primary),
+                            decoration: BoxDecoration(color: context.colors.surfaceContainerLow, shape: BoxShape.circle),
+                            child: Icon(Icons.movie_filter_outlined, size: 64, color: context.colors.primary),
                           ),
                           const SizedBox(height: 24),
                           Text(
                             'No Episodes Found',
-                            style: Theme.of(
-                              context,
-                            ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onSurface),
+                            style: context.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold, color: context.colors.onSurface),
                           ),
                         ],
                       ),
@@ -139,7 +138,7 @@ class _SeasonDetailsPageState extends State<SeasonDetailsPage> {
           ),
           if (_isLoading)
             Container(
-              color: Theme.of(context).colorScheme.surfaceContainerLow.withValues(alpha: 0.5),
+              color: context.colors.surfaceContainerLow.withValues(alpha: 0.5),
               child: const Center(child: CircularProgressIndicator()),
             ),
         ],

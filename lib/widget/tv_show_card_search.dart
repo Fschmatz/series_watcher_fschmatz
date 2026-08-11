@@ -4,6 +4,7 @@ import '../entity/tv_show.dart';
 import '../util/app_constants.dart';
 import '../util/utils_functions.dart';
 import 'tv_show_poster.dart';
+import '../util/theme_extension.dart';
 
 class TvShowCardSearch extends StatelessWidget {
   final TvShow tvShow;
@@ -32,21 +33,19 @@ class TvShowCardSearch extends StatelessWidget {
                   children: [
                     Text(
                       tvShow.name ?? 'Unknown',
-                      style: Theme.of(
-                        context,
-                      ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onSurface),
+                      style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: context.colors.onSurface),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 8),
                     Row(
                       children: [
-                        Icon(Icons.calendar_today_outlined, size: 14, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                        Icon(Icons.calendar_today_outlined, size: 14, color: context.colors.onSurfaceVariant),
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(
                             'Start: ${UtilsFunctions.formatDate(tvShow.firstAirDate)}',
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                            style: context.textTheme.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -60,9 +59,7 @@ class TvShowCardSearch extends StatelessWidget {
                         const SizedBox(width: 4),
                         Text(
                           tvShow.voteAverage?.toStringAsFixed(1) ?? '0.0',
-                          style: Theme.of(
-                            context,
-                          ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onSurface),
+                          style: context.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold, color: context.colors.onSurface),
                         ),
                       ],
                     ),
@@ -75,7 +72,7 @@ class TvShowCardSearch extends StatelessWidget {
                 padding: const EdgeInsets.only(right: 16.0),
                 child: Icon(
                   Icons.bookmark_added,
-                  color: Theme.of(context).colorScheme.primary,
+                  color: context.colors.primary,
                 ),
               ),
           ],

@@ -8,6 +8,7 @@ import '../../util/utils_functions.dart';
 import '../redux/actions.dart';
 import '../redux/app_state.dart';
 import '../util/app_constants.dart';
+import '../util/theme_extension.dart';
 import '../widget/app_parameter_value.dart';
 import '../widget/settings_switch.dart';
 import 'changelog.dart';
@@ -32,23 +33,19 @@ class SettingsState extends State<Settings> {
         children: <Widget>[
           Card(
             margin: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-            color: Theme.of(context).colorScheme.primaryContainer,
+            color: context.colors.primaryContainer,
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 24.0, horizontal: 16.0),
               child: Column(
                 children: [
                   Text(
                     AppConstants.appName,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onPrimaryContainer),
+                    style: context.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold, color: context.colors.onPrimaryContainer),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     'Version ${AppConstants.appVersion}',
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onPrimaryContainer.withValues(alpha: 0.8)),
+                    style: context.textTheme.bodyMedium?.copyWith(color: context.colors.onPrimaryContainer.withValues(alpha: 0.8)),
                   ),
                 ],
               ),
@@ -63,9 +60,7 @@ class SettingsState extends State<Settings> {
                   padding: const EdgeInsets.only(left: 8.0, bottom: 8.0),
                   child: Text(
                     "General",
-                    style: Theme.of(
-                      context,
-                    ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.primary),
+                    style: context.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.bold, color: context.colors.primary),
                   ),
                 ),
                 Card(
@@ -98,9 +93,7 @@ class SettingsState extends State<Settings> {
                   padding: const EdgeInsets.only(left: 8.0, bottom: 8.0),
                   child: Text(
                     "Home",
-                    style: Theme.of(
-                      context,
-                    ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.primary),
+                    style: context.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.bold, color: context.colors.primary),
                   ),
                 ),
                 Card(
@@ -149,9 +142,7 @@ class SettingsState extends State<Settings> {
                   padding: const EdgeInsets.only(left: 8.0, bottom: 8.0),
                   child: Text(
                     "Data",
-                    style: Theme.of(
-                      context,
-                    ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.primary),
+                    style: context.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.bold, color: context.colors.primary),
                   ),
                 ),
                 Card(
@@ -180,9 +171,7 @@ class SettingsState extends State<Settings> {
                   padding: const EdgeInsets.only(left: 8.0, bottom: 8.0),
                   child: Text(
                     "Backup",
-                    style: Theme.of(
-                      context,
-                    ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.primary),
+                    style: context.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.bold, color: context.colors.primary),
                   ),
                 ),
                 Card(
@@ -251,9 +240,7 @@ class SettingsState extends State<Settings> {
                   padding: const EdgeInsets.only(left: 8.0, bottom: 8.0),
                   child: Text(
                     "About",
-                    style: Theme.of(
-                      context,
-                    ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.primary),
+                    style: context.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.bold, color: context.colors.primary),
                   ),
                 ),
                 Card(
@@ -278,9 +265,7 @@ class SettingsState extends State<Settings> {
                   padding: const EdgeInsets.only(left: 8.0, bottom: 8.0),
                   child: Text(
                     "Source Code",
-                    style: Theme.of(
-                      context,
-                    ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.primary),
+                    style: context.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.bold, color: context.colors.primary),
                   ),
                 ),
                 Card(

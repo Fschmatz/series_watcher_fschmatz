@@ -10,6 +10,7 @@ import '../redux/app_state.dart';
 import '../service/tv_service.dart';
 import '../service/tv_show_local_service.dart';
 import '../util/api_configs.dart';
+import '../util/theme_extension.dart';
 import '../util/toast_utils.dart';
 import '../util/utils_functions.dart';
 import '../widget/metadata_badge.dart';
@@ -84,7 +85,7 @@ class _TvShowDetailsState extends State<TvShowDetails> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = context.theme;
     final colorScheme = theme.colorScheme;
     final posterProvider = _posterProvider;
 
@@ -144,7 +145,7 @@ class _TvShowDetailsState extends State<TvShowDetails> {
                                 begin: Alignment.topCenter,
                                 end: Alignment.bottomCenter,
                                 colors: [theme.scaffoldBackgroundColor.withValues(alpha: 0.4), theme.scaffoldBackgroundColor],
-                                stops: const [0.65, 0.95],
+                                stops: const [0.65, 0.96],
                               ),
                             ),
                           ),
@@ -216,7 +217,7 @@ class _TvShowDetailsState extends State<TvShowDetails> {
                     if (isSaved)
                       PopupMenuButton<int>(
                         icon: const Icon(Icons.more_vert_outlined),
-                        color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                        color: context.colors.surfaceContainerHigh,
                         itemBuilder: (BuildContext context) => <PopupMenuItem<int>>[
                           if (!isArchived && hasUnwatchedEpisodes)
                             PopupMenuItem<int>(
@@ -226,7 +227,7 @@ class _TvShowDetailsState extends State<TvShowDetails> {
                                   Icon(
                                     tvShowLocal.showInWidget == true ? Icons.clear_outlined : Icons.push_pin_outlined,
                                     size: 20,
-                                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                                    color: context.colors.onSurfaceVariant,
                                   ),
                                   const SizedBox(width: 12),
                                   Text(tvShowLocal.showInWidget == true ? 'Remove from widget' : 'Add to widget'),
@@ -240,7 +241,7 @@ class _TvShowDetailsState extends State<TvShowDetails> {
                                 Icon(
                                   isArchived ? Icons.unarchive_outlined : Icons.archive_outlined,
                                   size: 20,
-                                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                                  color: context.colors.onSurfaceVariant,
                                 ),
                                 const SizedBox(width: 12),
                                 Text(isArchived ? 'Remove from archive' : 'Add to archive'),
@@ -251,7 +252,7 @@ class _TvShowDetailsState extends State<TvShowDetails> {
                             value: 2,
                             child: Row(
                               children: [
-                                Icon(Icons.delete_outline, size: 20, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                                Icon(Icons.delete_outline, size: 20, color: context.colors.onSurfaceVariant),
                                 const SizedBox(width: 12),
                                 const Text('Delete series'),
                               ],
@@ -308,13 +309,11 @@ class _TvShowDetailsState extends State<TvShowDetails> {
                         const SizedBox(height: 12),
                         Row(
                           children: [
-                            Icon(Icons.subject_rounded, size: 20, color: Theme.of(context).colorScheme.secondary),
+                            Icon(Icons.subject_rounded, size: 20, color: context.colors.secondary),
                             const SizedBox(width: 8),
                             Text(
                               'Overview',
-                              style: Theme.of(
-                                context,
-                              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onSurface),
+                              style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: context.colors.onSurface),
                             ),
                           ],
                         ),
@@ -328,9 +327,7 @@ class _TvShowDetailsState extends State<TvShowDetails> {
                                 LayoutBuilder(
                                   builder: (context, constraints) {
                                     final text = _tvShow?.overview ?? 'No overview available';
-                                    final style = Theme.of(
-                                      context,
-                                    ).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.5);
+                                    final style = context.textTheme.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant, height: 1.5);
 
                                     final span = TextSpan(text: text, style: style);
                                     final tp = TextPainter(text: span, textDirection: TextDirection.ltr, maxLines: 15);
@@ -358,7 +355,7 @@ class _TvShowDetailsState extends State<TvShowDetails> {
                                               },
                                               child: Text(
                                                 _isOverviewExpanded ? 'Less' : 'More...',
-                                                style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.bold),
+                                                style: TextStyle(color: context.colors.primary, fontWeight: FontWeight.bold),
                                               ),
                                             ),
                                           ),
@@ -373,13 +370,11 @@ class _TvShowDetailsState extends State<TvShowDetails> {
                         const SizedBox(height: 24),
                         Row(
                           children: [
-                            Icon(Icons.percent_outlined, size: 20, color: Theme.of(context).colorScheme.secondary),
+                            Icon(Icons.percent_outlined, size: 20, color: context.colors.secondary),
                             const SizedBox(width: 8),
                             Text(
                               'Progress',
-                              style: Theme.of(
-                                context,
-                              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onSurface),
+                              style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: context.colors.onSurface),
                             ),
                           ],
                         ),
@@ -427,23 +422,23 @@ class _TvShowDetailsState extends State<TvShowDetails> {
                                                       children: [
                                                         Text(
                                                           'Next to Watch',
-                                                          style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                                                          style: context.textTheme.labelMedium?.copyWith(
                                                             fontWeight: FontWeight.bold,
-                                                            color: Theme.of(context).colorScheme.primary,
+                                                            color: context.colors.primary,
                                                           ),
                                                         ),
                                                         if (tvShowLocal.showInWidget == true) ...[
                                                           const SizedBox(width: 6),
-                                                          Icon(Icons.push_pin, size: 12, color: Theme.of(context).colorScheme.primary),
+                                                          Icon(Icons.push_pin, size: 12, color: context.colors.primary),
                                                         ],
                                                       ],
                                                     ),
                                                     const SizedBox(height: 6),
                                                     Text(
                                                       'S${nextEpisode.seasonNumber.toString().padLeft(2, '0')}E${nextEpisode.episodeNumber.toString().padLeft(2, '0')} - ${nextEpisode.name}',
-                                                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                                      style: context.textTheme.titleMedium?.copyWith(
                                                         fontWeight: FontWeight.bold,
-                                                        color: Theme.of(context).colorScheme.onSurface,
+                                                        color: context.colors.onSurface,
                                                       ),
                                                     ),
                                                     if ((nextEpisode.runtime != null && nextEpisode.runtime! > 0) ||
@@ -453,28 +448,24 @@ class _TvShowDetailsState extends State<TvShowDetails> {
                                                         children: [
                                                           if (nextEpisode.airDate != null &&
                                                               _tvShow?.status?.toLowerCase() == 'returning series') ...[
-                                                            Icon(
-                                                              Icons.calendar_today_outlined,
-                                                              size: 14,
-                                                              color: Theme.of(context).colorScheme.primary,
-                                                            ),
+                                                            Icon(Icons.calendar_today_outlined, size: 14, color: context.colors.primary),
                                                             const SizedBox(width: 4),
                                                             Text(
                                                               UtilsFunctions.formatDate(nextEpisode.airDate),
-                                                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                                                color: Theme.of(context).colorScheme.primary,
+                                                              style: context.textTheme.bodySmall?.copyWith(
+                                                                color: context.colors.primary,
                                                                 fontWeight: FontWeight.w600,
                                                               ),
                                                             ),
                                                             if (nextEpisode.runtime != null && nextEpisode.runtime! > 0) const SizedBox(width: 12),
                                                           ],
                                                           if (nextEpisode.runtime != null && nextEpisode.runtime! > 0) ...[
-                                                            Icon(Icons.access_time_rounded, size: 14, color: Theme.of(context).colorScheme.primary),
+                                                            Icon(Icons.access_time_rounded, size: 14, color: context.colors.primary),
                                                             const SizedBox(width: 4),
                                                             Text(
                                                               '${nextEpisode.runtime} min',
-                                                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                                                color: Theme.of(context).colorScheme.primary,
+                                                              style: context.textTheme.bodySmall?.copyWith(
+                                                                color: context.colors.primary,
                                                                 fontWeight: FontWeight.w600,
                                                               ),
                                                             ),
@@ -533,13 +524,11 @@ class _TvShowDetailsState extends State<TvShowDetails> {
                           if (!isSaved) const SizedBox(height: 24),
                           Row(
                             children: [
-                              Icon(Icons.tv_outlined, size: 20, color: Theme.of(context).colorScheme.secondary),
+                              Icon(Icons.tv_outlined, size: 20, color: context.colors.secondary),
                               const SizedBox(width: 8),
                               Text(
                                 'Seasons',
-                                style: Theme.of(
-                                  context,
-                                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onSurface),
+                                style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: context.colors.onSurface),
                               ),
                             ],
                           ),
@@ -564,13 +553,11 @@ class _TvShowDetailsState extends State<TvShowDetails> {
                           const SizedBox(height: 24),
                           Row(
                             children: [
-                              Icon(Icons.stars_outlined, size: 20, color: Theme.of(context).colorScheme.secondary),
+                              Icon(Icons.stars_outlined, size: 20, color: context.colors.secondary),
                               const SizedBox(width: 8),
                               Text(
                                 'Specials',
-                                style: Theme.of(
-                                  context,
-                                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onSurface),
+                                style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: context.colors.onSurface),
                               ),
                             ],
                           ),
@@ -595,7 +582,7 @@ class _TvShowDetailsState extends State<TvShowDetails> {
                           Padding(
                             padding: const EdgeInsets.symmetric(vertical: 20),
                             child: Center(
-                              child: Text("No seasons found.", style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
+                              child: Text("No seasons found.", style: TextStyle(color: context.colors.onSurfaceVariant)),
                             ),
                           ),
                         const SizedBox(height: 75),

@@ -4,6 +4,7 @@ import '../enum/sync_mode.dart';
 import '../redux/app_state.dart';
 import '../util/app_constants.dart';
 import '../widget/sync_tile.dart';
+import '../util/theme_extension.dart';
 
 class SyncPage extends StatelessWidget {
   const SyncPage({super.key});
@@ -70,7 +71,7 @@ class SyncPage extends StatelessWidget {
                       children: [
                         const CircularProgressIndicator(),
                         const SizedBox(height: 16),
-                        Text("Synchronizing...", style: Theme.of(context).textTheme.titleMedium),
+                        Text("Synchronizing...", style: context.textTheme.titleMedium),
                       ],
                     ),
                   ),

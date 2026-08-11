@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../util/theme_extension.dart';
 
 class WatchingProgressCard extends StatelessWidget {
   final int watchedCount;
@@ -15,7 +16,7 @@ class WatchingProgressCard extends StatelessWidget {
     return Container(
       margin: margin ?? const EdgeInsets.fromLTRB(16, 16, 16, 4),
       padding: const EdgeInsets.all(16.0),
-      decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainerHigh, borderRadius: BorderRadius.circular(20)),
+      decoration: BoxDecoration(color: context.colors.surfaceContainerHigh, borderRadius: BorderRadius.circular(20)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -24,21 +25,17 @@ class WatchingProgressCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Icon(Icons.insights_rounded, size: 18, color: Theme.of(context).colorScheme.onSecondaryContainer),
+                  Icon(Icons.insights_rounded, size: 18, color: context.colors.onSecondaryContainer),
                   const SizedBox(width: 8),
                   Text(
                     'Watching Progress',
-                    style: Theme.of(
-                      context,
-                    ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onSecondaryContainer),
+                    style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold, color: context.colors.onSecondaryContainer),
                   ),
                 ],
               ),
               Text(
                 '$watchedCount / $totalCount ($progressPercentage%)',
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onSecondaryContainer),
+                style: context.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold, color: context.colors.onSecondaryContainer),
               ),
             ],
           ),
@@ -48,8 +45,8 @@ class WatchingProgressCard extends StatelessWidget {
             child: LinearProgressIndicator(
               value: progress,
               minHeight: 8,
-              backgroundColor: Theme.of(context).colorScheme.onSecondaryContainer.withValues(alpha: 0.12),
-              valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).colorScheme.primary),
+              backgroundColor: context.colors.onSecondaryContainer.withValues(alpha: 0.12),
+              valueColor: AlwaysStoppedAnimation<Color>(context.colors.primary),
             ),
           ),
         ],

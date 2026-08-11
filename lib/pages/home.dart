@@ -11,6 +11,7 @@ import '../widget/tv_show_card.dart';
 import 'history_page.dart';
 import 'settings.dart';
 import 'tv_show_details.dart';
+import '../util/theme_extension.dart';
 
 class Home extends StatelessWidget {
   const Home({super.key});
@@ -42,13 +43,13 @@ class Home extends StatelessWidget {
           ),
           PopupMenuButton<int>(
             icon: const Icon(Icons.more_vert_outlined),
-            color: Theme.of(context).colorScheme.surfaceContainerHigh,
+            color: context.colors.surfaceContainerHigh,
             itemBuilder: (BuildContext context) => <PopupMenuItem<int>>[
               PopupMenuItem<int>(
                 value: 3,
                 child: Row(
                   children: [
-                    Icon(Icons.search_outlined, size: 20, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                    Icon(Icons.search_outlined, size: 20, color: context.colors.onSurfaceVariant),
                     const SizedBox(width: 12),
                     const Text('Search'),
                   ],
@@ -58,7 +59,7 @@ class Home extends StatelessWidget {
                 value: 0,
                 child: Row(
                   children: [
-                    Icon(Icons.archive_outlined, size: 20, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                    Icon(Icons.archive_outlined, size: 20, color: context.colors.onSurfaceVariant),
                     const SizedBox(width: 12),
                     const Text('Archive'),
                   ],
@@ -68,7 +69,7 @@ class Home extends StatelessWidget {
                 value: 1,
                 child: Row(
                   children: [
-                    Icon(Icons.history_rounded, size: 20, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                    Icon(Icons.history_rounded, size: 20, color: context.colors.onSurfaceVariant),
                     const SizedBox(width: 12),
                     const Text('History'),
                   ],
@@ -78,7 +79,7 @@ class Home extends StatelessWidget {
                 value: 2,
                 child: Row(
                   children: [
-                    Icon(Icons.settings_outlined, size: 20, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                    Icon(Icons.settings_outlined, size: 20, color: context.colors.onSurfaceVariant),
                     const SizedBox(width: 12),
                     const Text('Settings'),
                   ],

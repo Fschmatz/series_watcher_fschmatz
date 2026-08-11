@@ -7,6 +7,7 @@ import '../redux/app_state.dart';
 import '../redux/selectors.dart';
 import '../widget/tv_show_card.dart';
 import 'tv_show_details.dart';
+import '../util/theme_extension.dart';
 
 class ArchivePage extends StatelessWidget {
   const ArchivePage({super.key});
@@ -43,29 +44,29 @@ class ArchivePage extends StatelessWidget {
                               Container(
                                 padding: const EdgeInsets.all(24),
                                 decoration: BoxDecoration(
-                                  color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                                  color: context.colors.surfaceContainerHighest,
                                   shape: BoxShape.circle,
                                 ),
                                 child: Icon(
                                   Icons.archive_outlined,
                                   size: 64,
-                                  color: Theme.of(context).colorScheme.primary,
+                                  color: context.colors.primary,
                                 ),
                               ),
                               const SizedBox(height: 24),
                               Text(
                                 'Your Archive is Empty',
-                                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                style: context.textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.bold,
-                                      color: Theme.of(context).colorScheme.onSurface,
+                                      color: context.colors.onSurface,
                                     ),
                               ),
                               const SizedBox(height: 12),
                               Text(
                                 'Archived series will show up here to keep your active watchlist organized.',
                                 textAlign: TextAlign.center,
-                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                                style: context.textTheme.bodyMedium?.copyWith(
+                                      color: context.colors.onSurfaceVariant,
                                       height: 1.4,
                                     ),
                               ),
@@ -83,14 +84,14 @@ class ArchivePage extends StatelessWidget {
                               margin: const EdgeInsets.all(16.0),
                               padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 14.0),
                               decoration: BoxDecoration(
-                                color: Theme.of(context).colorScheme.primaryContainer,
+                                color: context.colors.primaryContainer,
                                 borderRadius: BorderRadius.circular(16),
                               ),
                               child: Row(
                                 children: [
                                   Icon(
                                     Icons.inventory_2_outlined,
-                                    color: Theme.of(context).colorScheme.onPrimaryContainer,
+                                    color: context.colors.onPrimaryContainer,
                                     size: 20,
                                   ),
                                   const SizedBox(width: 12),
@@ -99,9 +100,9 @@ class ArchivePage extends StatelessWidget {
                                       archivedShows.length == 1
                                           ? '1 series archived'
                                           : '${archivedShows.length} series archived',
-                                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                                      style: context.textTheme.labelLarge?.copyWith(
                                             fontWeight: FontWeight.bold,
-                                            color: Theme.of(context).colorScheme.onPrimaryContainer,
+                                            color: context.colors.onPrimaryContainer,
                                           ),
                                     ),
                                   ),

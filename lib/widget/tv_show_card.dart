@@ -6,6 +6,7 @@ import '../redux/actions.dart';
 import '../util/app_constants.dart';
 import '../util/toast_utils.dart';
 import 'tv_show_poster.dart';
+import '../util/theme_extension.dart';
 
 class TvShowCard extends StatefulWidget {
   final TvShow tvShow;
@@ -97,9 +98,7 @@ class _TvShowCardState extends State<TvShowCard> with AutomaticKeepAliveClientMi
                   children: [
                     Text(
                       tvShow.name ?? 'Unknown',
-                      style: Theme.of(
-                        context,
-                      ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onSurface),
+                      style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: context.colors.onSurface),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -107,23 +106,19 @@ class _TvShowCardState extends State<TvShowCard> with AutomaticKeepAliveClientMi
                       const SizedBox(height: 6),
                       Text(
                         tvShow.status!,
-                        style: Theme.of(
-                          context,
-                        ).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.secondary, fontWeight: FontWeight.w600),
+                        style: context.textTheme.bodySmall?.copyWith(color: context.colors.secondary, fontWeight: FontWeight.w600),
                       ),
                     ],
                     if (showNextEpisodeInfo && !widget.isFromArchive && tvShow.nextEpisodeInfo != null) ...[
                       const SizedBox(height: 8),
                       Row(
                         children: [
-                          Icon(Icons.upcoming_outlined, size: 14, color: Theme.of(context).colorScheme.primary),
+                          Icon(Icons.upcoming_outlined, size: 14, color: context.colors.primary),
                           const SizedBox(width: 6),
                           Expanded(
                             child: Text(
                               tvShow.nextEpisodeInfo!,
-                              style: Theme.of(
-                                context,
-                              ).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.w600),
+                              style: context.textTheme.bodySmall?.copyWith(color: context.colors.primary, fontWeight: FontWeight.w600),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -135,13 +130,11 @@ class _TvShowCardState extends State<TvShowCard> with AutomaticKeepAliveClientMi
                       const SizedBox(height: 8),
                       Row(
                         children: [
-                          Icon(Icons.access_time_rounded, size: 14, color: Theme.of(context).colorScheme.primary),
+                          Icon(Icons.access_time_rounded, size: 14, color: context.colors.primary),
                           const SizedBox(width: 4),
                           Text(
                             '${tvShow.nextEpisodeRuntime} min',
-                            style: Theme.of(
-                              context,
-                            ).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.w600),
+                            style: context.textTheme.bodySmall?.copyWith(color: context.colors.primary, fontWeight: FontWeight.w600),
                           ),
                         ],
                       ),
@@ -150,13 +143,11 @@ class _TvShowCardState extends State<TvShowCard> with AutomaticKeepAliveClientMi
                       const SizedBox(height: 8),
                       Row(
                         children: [
-                          Icon(Icons.play_circle_outline_rounded, size: 14, color: Theme.of(context).colorScheme.primary),
+                          Icon(Icons.play_circle_outline_rounded, size: 14, color: context.colors.primary),
                           const SizedBox(width: 4),
                           Text(
                             '${tvShow.remainingEpisodes} remaining',
-                            style: Theme.of(
-                              context,
-                            ).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.w600),
+                            style: context.textTheme.bodySmall?.copyWith(color: context.colors.primary, fontWeight: FontWeight.w600),
                           ),
                         ],
                       ),
@@ -187,14 +178,14 @@ class _TvShowCardState extends State<TvShowCard> with AutomaticKeepAliveClientMi
               children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
-                  child: Text(tvShow.name ?? 'Series Options', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+                  child: Text(tvShow.name ?? 'Series Options', style: context.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
                 ),
                 if (hasNextEpisode) ...[
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 24.0),
                     child: Text(
                       'Next: ${tvShow.nextEpisodeInfo}',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.primary),
+                      style: context.textTheme.bodyMedium?.copyWith(color: context.colors.primary),
                     ),
                   ),
                 ],

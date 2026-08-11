@@ -7,6 +7,7 @@ import '../service/tv_service.dart';
 import '../util/toast_utils.dart';
 import '../widget/tv_show_card_search.dart';
 import 'tv_show_details_search.dart';
+import '../util/theme_extension.dart';
 
 class SearchPage extends StatefulWidget {
   const SearchPage({super.key});
@@ -79,7 +80,7 @@ class _SearchPageState extends State<SearchPage> {
                 hintText: 'Search series...',
                 onSubmitted: _search,
                 elevation: WidgetStateProperty.all(0),
-                backgroundColor: WidgetStateProperty.all(Theme.of(context).colorScheme.surfaceContainerHigh),
+                backgroundColor: WidgetStateProperty.all(context.colors.surfaceContainerHigh),
                 trailing: [
                   if (_isSearching)
                     IconButton(

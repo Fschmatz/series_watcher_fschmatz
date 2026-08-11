@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../util/theme_extension.dart';
 
 class MetadataBadge extends StatelessWidget {
   final IconData icon;
@@ -11,11 +12,11 @@ class MetadataBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(color: context.colors.surfaceContainerHighest, borderRadius: BorderRadius.circular(12)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 18, color: Theme.of(context).colorScheme.primary),
+          Icon(icon, size: 18, color: context.colors.primary),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
@@ -28,13 +29,13 @@ class MetadataBadge extends StatelessWidget {
                     fontSize: 9,
                     letterSpacing: 0.5,
                     fontWeight: FontWeight.w600,
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    color: context.colors.onSurfaceVariant,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   value,
-                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onSurface),
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: context.colors.onSurface),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),

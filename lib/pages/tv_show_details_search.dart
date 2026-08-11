@@ -10,6 +10,7 @@ import '../util/utils_functions.dart';
 import '../widget/metadata_badge.dart';
 import '../widget/season_tile.dart';
 import '../widget/tv_show_poster.dart';
+import '../util/theme_extension.dart';
 
 class TvShowDetailsSearch extends StatefulWidget {
   final int tvShowId;
@@ -98,9 +99,7 @@ class _TvShowDetailsSearchState extends State<TvShowDetailsSearch> {
                     children: [
                       Text(
                         _tvShow?.name ?? '',
-                        style: Theme.of(
-                          context,
-                        ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onSurface),
+                        style: context.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold, color: context.colors.onSurface),
                       ),
                       const SizedBox(height: 16),
                       Row(
@@ -138,13 +137,11 @@ class _TvShowDetailsSearchState extends State<TvShowDetailsSearch> {
                       const SizedBox(height: 24),
                       Row(
                         children: [
-                          Icon(Icons.subject_rounded, size: 20, color: Theme.of(context).colorScheme.secondary),
+                          Icon(Icons.subject_rounded, size: 20, color: context.colors.secondary),
                           const SizedBox(width: 8),
                           Text(
                             'Overview',
-                            style: Theme.of(
-                              context,
-                            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onSurface),
+                            style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: context.colors.onSurface),
                           ),
                         ],
                       ),
@@ -157,9 +154,7 @@ class _TvShowDetailsSearchState extends State<TvShowDetailsSearch> {
                             children: [
                               Text(
                                 _tvShow?.overview ?? 'No overview available',
-                                style: Theme.of(
-                                  context,
-                                ).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.5),
+                                style: context.textTheme.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant, height: 1.5),
                               ),
                             ],
                           ),
@@ -169,13 +164,11 @@ class _TvShowDetailsSearchState extends State<TvShowDetailsSearch> {
                       if (seasons.isNotEmpty) ...[
                         Row(
                           children: [
-                            Icon(Icons.tv_outlined, size: 20, color: Theme.of(context).colorScheme.secondary),
+                            Icon(Icons.tv_outlined, size: 20, color: context.colors.secondary),
                             const SizedBox(width: 8),
                             Text(
                               'Seasons',
-                              style: Theme.of(
-                                context,
-                              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onSurface),
+                              style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: context.colors.onSurface),
                             ),
                           ],
                         ),
@@ -200,13 +193,11 @@ class _TvShowDetailsSearchState extends State<TvShowDetailsSearch> {
                         const SizedBox(height: 24),
                         Row(
                           children: [
-                            Icon(Icons.stars_outlined, size: 20, color: Theme.of(context).colorScheme.secondary),
+                            Icon(Icons.stars_outlined, size: 20, color: context.colors.secondary),
                             const SizedBox(width: 8),
                             Text(
                               'Specials',
-                              style: Theme.of(
-                                context,
-                              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onSurface),
+                              style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: context.colors.onSurface),
                             ),
                           ],
                         ),
@@ -233,11 +224,11 @@ class _TvShowDetailsSearchState extends State<TvShowDetailsSearch> {
                 ),
                 if (_isSaving)
                   Container(
-                    color: Theme.of(context).colorScheme.surfaceContainerLowest.withValues(alpha: 0.5),
+                    color: context.colors.surfaceContainerLowest.withValues(alpha: 0.5),
                     child: Center(
                       child: Card(
                         margin: const EdgeInsets.all(32),
-                        color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                        color: context.colors.surfaceContainerHigh,
                         child: Padding(
                           padding: const EdgeInsets.all(24.0),
                           child: Column(
@@ -245,7 +236,7 @@ class _TvShowDetailsSearchState extends State<TvShowDetailsSearch> {
                             children: [
                               const CircularProgressIndicator(),
                               const SizedBox(height: 16),
-                              Text('Saving...', style: Theme.of(context).textTheme.titleMedium),
+                              Text('Saving...', style: context.textTheme.titleMedium),
                             ],
                           ),
                         ),

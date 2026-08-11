@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../entity/tv_show.dart';
 import '../util/api_configs.dart';
+import '../util/theme_extension.dart';
 
 class TvShowPoster extends StatelessWidget {
   final TvShow? tvShow;
@@ -43,7 +44,7 @@ class TvShowPoster extends StatelessWidget {
     return Container(
       width: width,
       height: height,
-      color: Theme.of(context).colorScheme.surfaceContainerHighest,
+      color: context.colors.surfaceContainerHighest,
       child: const Icon(Icons.movie_outlined),
     );
   }

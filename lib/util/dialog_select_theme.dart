@@ -1,6 +1,8 @@
 import 'package:easy_dynamic_theme/easy_dynamic_theme.dart';
 import 'package:flutter/material.dart';
 
+import '../util/theme_extension.dart';
+
 class DialogSelectTheme extends StatefulWidget {
   const DialogSelectTheme({super.key});
 
@@ -20,7 +22,7 @@ class _DialogSelectThemeState extends State<DialogSelectTheme> {
   @override
   Widget build(BuildContext context) {
     ThemeMode? currentTheme = EasyDynamicTheme.of(context).themeMode;
-    Color appAccent = Theme.of(context).colorScheme.primary;
+    Color appAccent = context.colors.primary;
 
     return AlertDialog(
       title: const Text('Select Theme'),
@@ -38,21 +40,9 @@ class _DialogSelectThemeState extends State<DialogSelectTheme> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              RadioListTile<int>(
-                value: 0,
-                activeColor: appAccent,
-                title: const Text('Light'),
-              ),
-              RadioListTile<int>(
-                value: 1,
-                activeColor: appAccent,
-                title: const Text('Dark'),
-              ),
-              RadioListTile<int>(
-                value: 2,
-                activeColor: appAccent,
-                title: const Text('System default'),
-              ),
+              RadioListTile<int>(value: 0, activeColor: appAccent, title: const Text('Light')),
+              RadioListTile<int>(value: 1, activeColor: appAccent, title: const Text('Dark')),
+              RadioListTile<int>(value: 2, activeColor: appAccent, title: const Text('System default')),
             ],
           ),
         ),

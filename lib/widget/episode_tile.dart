@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../entity/episode.dart';
 import '../util/utils_functions.dart';
+import '../util/theme_extension.dart';
 
 class EpisodeTile extends StatelessWidget {
   final Episode episode;
@@ -25,20 +26,20 @@ class EpisodeTile extends StatelessWidget {
                   Row(
                     children: [
                       if (episode.airDate != null) ...[
-                        Icon(Icons.calendar_today_outlined, size: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                        Icon(Icons.calendar_today_outlined, size: 12, color: context.colors.onSurfaceVariant),
                         const SizedBox(width: 6),
                         Text(
                           UtilsFunctions.formatDate(episode.airDate),
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                          style: context.textTheme.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
                         ),
                         if (episode.runtime != null && episode.runtime! > 0) const SizedBox(width: 12),
                       ],
                       if (episode.runtime != null && episode.runtime! > 0) ...[
-                        Icon(Icons.access_time_outlined, size: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                        Icon(Icons.access_time_outlined, size: 12, color: context.colors.onSurfaceVariant),
                         const SizedBox(width: 6),
                         Text(
                           '${episode.runtime} min',
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                          style: context.textTheme.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
                         ),
                       ],
                     ],
@@ -76,24 +77,20 @@ class EpisodeTile extends StatelessWidget {
             Row(
               children: [
                 if (episode.airDate != null) ...[
-                  Icon(Icons.calendar_today_outlined, size: 14, color: isWatched ? Colors.grey : Theme.of(context).colorScheme.onSurfaceVariant),
+                  Icon(Icons.calendar_today_outlined, size: 14, color: isWatched ? Colors.grey : context.colors.onSurfaceVariant),
                   const SizedBox(width: 6),
                   Text(
                     UtilsFunctions.formatDate(episode.airDate),
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodySmall?.copyWith(color: isWatched ? Colors.grey : Theme.of(context).colorScheme.onSurfaceVariant),
+                    style: context.textTheme.bodySmall?.copyWith(color: isWatched ? Colors.grey : context.colors.onSurfaceVariant),
                   ),
                   if (episode.runtime != null && episode.runtime! > 0) const SizedBox(width: 12),
                 ],
                 if (episode.runtime != null && episode.runtime! > 0) ...[
-                  Icon(Icons.access_time_outlined, size: 14, color: isWatched ? Colors.grey : Theme.of(context).colorScheme.onSurfaceVariant),
+                  Icon(Icons.access_time_outlined, size: 14, color: isWatched ? Colors.grey : context.colors.onSurfaceVariant),
                   const SizedBox(width: 6),
                   Text(
                     '${episode.runtime} min',
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodySmall?.copyWith(color: isWatched ? Colors.grey : Theme.of(context).colorScheme.onSurfaceVariant),
+                    style: context.textTheme.bodySmall?.copyWith(color: isWatched ? Colors.grey : context.colors.onSurfaceVariant),
                   ),
                 ],
               ],
@@ -111,7 +108,7 @@ class EpisodeTile extends StatelessWidget {
       trailing: IconButton(
         icon: Icon(
           isWatched ? Icons.check_circle : Icons.radio_button_unchecked,
-          color: isWatched ? Colors.grey : Theme.of(context).colorScheme.primary,
+          color: isWatched ? Colors.grey : context.colors.primary,
         ),
         onPressed: onTap,
       ),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../entity/history_item.dart';
 import '../service/tv_show_local_service.dart';
 import '../util/utils_functions.dart';
+import '../util/theme_extension.dart';
 
 class HistoryPage extends StatefulWidget {
   const HistoryPage({super.key});
@@ -54,24 +55,24 @@ class _HistoryPageState extends State<HistoryPage> {
                       children: [
                         Expanded(
                           child: Card(
-                            color: Theme.of(context).colorScheme.primaryContainer,
+                            color: context.colors.primaryContainer,
                             margin: EdgeInsets.zero,
                             child: Padding(
                               padding: const EdgeInsets.all(16.0),
                               child: Column(
                                 children: [
-                                  Icon(Icons.calendar_view_month, color: Theme.of(context).colorScheme.primary),
+                                  Icon(Icons.calendar_view_month, color: context.colors.primary),
                                   const SizedBox(height: 8),
                                   Text(
                                     'This Month',
-                                    style: Theme.of(context).textTheme.labelMedium?.copyWith(color: Theme.of(context).colorScheme.onPrimaryContainer),
+                                    style: context.textTheme.labelMedium?.copyWith(color: context.colors.onPrimaryContainer),
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
                                     '$_minutesMonth min',
-                                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                    style: context.textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.bold,
-                                      color: Theme.of(context).colorScheme.onPrimaryContainer,
+                                      color: context.colors.onPrimaryContainer,
                                     ),
                                   ),
                                 ],
@@ -83,25 +84,23 @@ class _HistoryPageState extends State<HistoryPage> {
                         Expanded(
                           child: Card(
                             margin: EdgeInsets.zero,
-                            color: Theme.of(context).colorScheme.secondaryContainer,
+                            color: context.colors.secondaryContainer,
                             child: Padding(
                               padding: const EdgeInsets.all(16.0),
                               child: Column(
                                 children: [
-                                  Icon(Icons.calendar_today, color: Theme.of(context).colorScheme.secondary),
+                                  Icon(Icons.calendar_today, color: context.colors.secondary),
                                   const SizedBox(height: 8),
                                   Text(
                                     'This Year',
-                                    style: Theme.of(
-                                      context,
-                                    ).textTheme.labelMedium?.copyWith(color: Theme.of(context).colorScheme.onSecondaryContainer),
+                                    style: context.textTheme.labelMedium?.copyWith(color: context.colors.onSecondaryContainer),
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
                                     '$_minutesYear min',
-                                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                    style: context.textTheme.titleLarge?.copyWith(
                                       fontWeight: FontWeight.bold,
-                                      color: Theme.of(context).colorScheme.onSecondaryContainer,
+                                      color: context.colors.onSecondaryContainer,
                                     ),
                                   ),
                                 ],
@@ -133,7 +132,7 @@ class _HistoryPageState extends State<HistoryPage> {
                       subtitle: Text('S${s}E$e - ${item.episodeName}'),
                       trailing: Text(UtilsFunctions.formatDate(item.watchDate)),
                     ),
-                    if (index < _history.length) Divider(color: Theme.of(context).colorScheme.surfaceContainerHigh),
+                    if (index < _history.length) Divider(color: context.colors.surfaceContainerHigh),
                   ],
                 );
               },

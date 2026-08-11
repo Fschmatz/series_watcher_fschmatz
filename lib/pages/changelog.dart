@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../util/app_constants.dart';
+import '../util/theme_extension.dart';
 
 class Changelog extends StatelessWidget {
   const Changelog({super.key});
@@ -13,7 +14,7 @@ class Changelog extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: <Widget>[
           Card(
-            color: Theme.of(context).colorScheme.primaryContainer,
+            color: context.colors.primaryContainer,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
             child: Padding(
               padding: const EdgeInsets.all(20.0),
@@ -22,22 +23,18 @@ class Changelog extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.rocket_launch_rounded, color: Theme.of(context).colorScheme.onPrimaryContainer),
+                      Icon(Icons.rocket_launch_rounded, color: context.colors.onPrimaryContainer),
                       const SizedBox(width: 12),
                       Text(
                         "Current Version",
-                        style: Theme.of(
-                          context,
-                        ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onPrimaryContainer),
+                        style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: context.colors.onPrimaryContainer),
                       ),
                     ],
                   ),
                   const SizedBox(height: 16),
                   Text(
                     AppConstants.changelogCurrent,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onPrimaryContainer.withValues(alpha: 0.9), height: 1.5),
+                    style: context.textTheme.bodyMedium?.copyWith(color: context.colors.onPrimaryContainer.withValues(alpha: 0.9), height: 1.5),
                   ),
                 ],
               ),
@@ -53,20 +50,18 @@ class Changelog extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.history_rounded, color: Theme.of(context).colorScheme.secondary),
+                      Icon(Icons.history_rounded, color: context.colors.secondary),
                       const SizedBox(width: 12),
                       Text(
                         "Previous Versions",
-                        style: Theme.of(
-                          context,
-                        ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onSurface),
+                        style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: context.colors.onSurface),
                       ),
                     ],
                   ),
                   const SizedBox(height: 16),
                   Text(
                     AppConstants.changelogsOld,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.5),
+                    style: context.textTheme.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant, height: 1.5),
                   ),
                 ],
               ),
