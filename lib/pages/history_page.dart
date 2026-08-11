@@ -55,6 +55,7 @@ class _HistoryPageState extends State<HistoryPage> {
                         Expanded(
                           child: Card(
                             color: Theme.of(context).colorScheme.primaryContainer,
+                            margin: EdgeInsets.zero,
                             child: Padding(
                               padding: const EdgeInsets.all(16.0),
                               child: Column(
@@ -81,6 +82,7 @@ class _HistoryPageState extends State<HistoryPage> {
                         const SizedBox(width: 12),
                         Expanded(
                           child: Card(
+                            margin: EdgeInsets.zero,
                             color: Theme.of(context).colorScheme.secondaryContainer,
                             child: Padding(
                               padding: const EdgeInsets.all(16.0),
@@ -131,7 +133,7 @@ class _HistoryPageState extends State<HistoryPage> {
                       subtitle: Text('S${s}E$e - ${item.episodeName}'),
                       trailing: Text(UtilsFunctions.formatDate(item.watchDate)),
                     ),
-                    if (index < _history.length) const Divider(),
+                    if (index < _history.length) Divider(color: Theme.of(context).colorScheme.surfaceContainerHigh),
                   ],
                 );
               },

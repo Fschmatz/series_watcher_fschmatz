@@ -30,6 +30,7 @@ class _TvShowDetailsState extends State<TvShowDetails> {
   TvShow? _tvShow;
   bool _isLoading = true;
   ImageProvider? _posterProvider;
+  bool _isOverviewExpanded = false;
 
   @override
   void initState() {
@@ -99,9 +100,12 @@ class _TvShowDetailsState extends State<TvShowDetails> {
     final tvShowLocal = savedShows.where((s) => s.id == widget.tvShowId).firstOrNull;
     final isSaved = tvShowLocal != null;
     final isArchived = tvShowLocal?.isArchived ?? false;
-
     final seasons = _tvShow?.seasons?.where((s) => s.seasonNumber != 0).toList() ?? [];
     final specials = _tvShow?.seasons?.where((s) => s.seasonNumber == 0).toList() ?? [];
+    final allEpisodes = seasons.expand((s) => s.episodes ?? <Episode>[]).toList();
+    final watchedCount = allEpisodes.where((e) => watchedIds.contains(e.id)).length;
+    final totalCount = allEpisodes.length;
+    final hasUnwatchedEpisodes = totalCount > 0 && watchedCount < totalCount;
 
     return Scaffold(
       body: _isLoading
@@ -214,7 +218,7 @@ class _TvShowDetailsState extends State<TvShowDetails> {
                         icon: const Icon(Icons.more_vert_outlined),
                         color: Theme.of(context).colorScheme.surfaceContainerHigh,
                         itemBuilder: (BuildContext context) => <PopupMenuItem<int>>[
-                          if (!isArchived)
+                          if (!isArchived && hasUnwatchedEpisodes)
                             PopupMenuItem<int>(
                               value: 0,
                               child: Row(
@@ -321,11 +325,46 @@ class _TvShowDetailsState extends State<TvShowDetails> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                  _tvShow?.overview ?? 'No overview available',
-                                  style: Theme.of(
-                                    context,
-                                  ).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.5),
+                                LayoutBuilder(
+                                  builder: (context, constraints) {
+                                    final text = _tvShow?.overview ?? 'No overview available';
+                                    final style = Theme.of(
+                                      context,
+                                    ).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.5);
+
+                                    final span = TextSpan(text: text, style: style);
+                                    final tp = TextPainter(text: span, textDirection: TextDirection.ltr, maxLines: 15);
+                                    tp.layout(maxWidth: constraints.maxWidth);
+
+                                    final isOverflowing = tp.didExceedMaxLines;
+
+                                    return Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          text,
+                                          style: style,
+                                          maxLines: _isOverviewExpanded ? null : 15,
+                                          overflow: _isOverviewExpanded ? null : TextOverflow.ellipsis,
+                                        ),
+                                        if (isOverflowing)
+                                          Padding(
+                                            padding: const EdgeInsets.only(top: 8.0),
+                                            child: InkWell(
+                                              onTap: () {
+                                                setState(() {
+                                                  _isOverviewExpanded = !_isOverviewExpanded;
+                                                });
+                                              },
+                                              child: Text(
+                                                _isOverviewExpanded ? 'Less' : 'More...',
+                                                style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.bold),
+                                              ),
+                                            ),
+                                          ),
+                                      ],
+                                    );
+                                  },
                                 ),
                               ],
                             ),
@@ -346,17 +385,13 @@ class _TvShowDetailsState extends State<TvShowDetails> {
                         ),
                         if (isSaved && _tvShow?.seasons != null && _tvShow!.seasons!.isNotEmpty) ...[
                           (() {
-                            final nonSpecialsSeasons = _tvShow!.seasons!.where((s) => s.seasonNumber != 0).toList();
-                            final allEpisodes = nonSpecialsSeasons.expand((s) => s.episodes ?? <Episode>[]).toList();
-                            final watchedCount = allEpisodes.where((e) => watchedIds.contains(e.id)).length;
-                            final totalCount = allEpisodes.length;
                             final progress = totalCount > 0 ? watchedCount / totalCount : 0.0;
 
                             if (totalCount == 0) return const SizedBox.shrink();
 
                             Episode? nextEpisode;
-                            nonSpecialsSeasons.sort((a, b) => (a.seasonNumber ?? 0).compareTo(b.seasonNumber ?? 0));
-                            for (var season in nonSpecialsSeasons) {
+                            seasons.sort((a, b) => (a.seasonNumber ?? 0).compareTo(b.seasonNumber ?? 0));
+                            for (var season in seasons) {
                               if (season.episodes == null) continue;
                               final sortedEpisodes = List<Episode>.from(season.episodes!);
                               sortedEpisodes.sort((a, b) => (a.episodeNumber ?? 0).compareTo(b.episodeNumber ?? 0));
