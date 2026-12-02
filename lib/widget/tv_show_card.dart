@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 
 import '../entity/tv_show.dart';
 import '../util/app_constants.dart';
-import 'tv_show_poster.dart';
 import '../util/theme_extension.dart';
 import 'bottom_sheet_tv_show_card.dart';
+import 'next_episode_box.dart';
+import 'tv_show_poster.dart';
 
 class TvShowCard extends StatefulWidget {
   final TvShow tvShow;
   final VoidCallback? onTap;
   final bool isFromArchive;
   final bool showNextEpisodeInfo;
-  final bool showNextEpisodeDuration;
   final bool showRemainingEpisodes;
   final bool showSeriesStatus;
 
@@ -21,7 +21,6 @@ class TvShowCard extends StatefulWidget {
     this.onTap,
     this.isFromArchive = false,
     this.showNextEpisodeInfo = false,
-    this.showNextEpisodeDuration = false,
     this.showRemainingEpisodes = false,
     this.showSeriesStatus = false,
   });
@@ -40,42 +39,27 @@ class _TvShowCardState extends State<TvShowCard> with AutomaticKeepAliveClientMi
     final tvShow = widget.tvShow;
     final onTap = widget.onTap;
     final showNextEpisodeInfo = widget.showNextEpisodeInfo;
-    final showNextEpisodeDuration = widget.showNextEpisodeDuration;
     final showRemainingEpisodes = widget.showRemainingEpisodes;
     final showSeriesStatus = widget.showSeriesStatus;
 
     int activeOptionsCount = 0;
+
     if (!widget.isFromArchive) {
       if (showNextEpisodeInfo) activeOptionsCount++;
-      if (showNextEpisodeDuration) activeOptionsCount++;
-      if (showRemainingEpisodes) activeOptionsCount++;
-      if (showSeriesStatus) activeOptionsCount++;
+      if (showRemainingEpisodes || showSeriesStatus) activeOptionsCount++;
     }
 
-    double posterWidth = 95;
-    double posterHeight = 135;
+    final bool useSmallPoster = widget.isFromArchive || activeOptionsCount <= 1;
 
-    if (widget.isFromArchive) {
-      posterWidth = 68;
-      posterHeight = 102;
-    } else {
-      if (activeOptionsCount == 0) {
-        posterWidth = 68;
-        posterHeight = 102;
-      } else if (activeOptionsCount == 1) {
-        posterWidth = 77;
-        posterHeight = 113;
-      } else if (activeOptionsCount == 2) {
-        posterWidth = 86;
-        posterHeight = 124;
-      } else if (activeOptionsCount == 3) {
-        posterWidth = 95;
-        posterHeight = 135;
-      } else {
-        posterWidth = 105;
-        posterHeight = 155;
-      }
-    }
+    double posterWidth = useSmallPoster ? 81 : 95;
+    double posterHeight = useSmallPoster ? 128 : 150;
+
+    final hasTopChips =
+        ((widget.isFromArchive || showSeriesStatus) && tvShow.status != null) ||
+        (showRemainingEpisodes && tvShow.remainingEpisodes != null && tvShow.remainingEpisodes! > 0);
+    final hasNextEpisodeInfo = showNextEpisodeInfo && !widget.isFromArchive && tvShow.nextEpisodeInfo != null;
+    final hasNextEpisodeDuration = !widget.isFromArchive && tvShow.nextEpisodeRuntime != null && tvShow.nextEpisodeRuntime! > 0;
+    final isReturningSeries = tvShow.status == 'Returning Series';
 
     return Card(
       margin: AppConstants.marginSeriesCards,
@@ -86,68 +70,43 @@ class _TvShowCardState extends State<TvShowCard> with AutomaticKeepAliveClientMi
         child: Row(
           children: [
             TvShowPoster(tvShow: tvShow, width: posterWidth, height: posterHeight),
-            const SizedBox(width: 12),
+            const SizedBox(width: 10),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(0, 12, 12, 12),
+                padding: const EdgeInsets.fromLTRB(0, 8, 12, 8),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
                       tvShow.name ?? 'Unknown',
-                      style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: context.colors.onSurface),
+                      style: context.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w700, color: context.colors.onSurface),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    if ((widget.isFromArchive || showSeriesStatus) && tvShow.status != null) ...[
-                      const SizedBox(height: 6),
-                      Text(
-                        tvShow.status!,
-                        style: context.textTheme.bodySmall?.copyWith(color: context.colors.secondary, fontWeight: FontWeight.w600),
-                      ),
-                    ],
-                    if (showNextEpisodeInfo && !widget.isFromArchive && tvShow.nextEpisodeInfo != null) ...[
+                    if (hasTopChips) ...[
                       const SizedBox(height: 8),
-                      Row(
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
                         children: [
-                          Icon(Icons.upcoming_outlined, size: 14, color: context.colors.primary),
-                          const SizedBox(width: 6),
-                          Expanded(
-                            child: Text(
-                              tvShow.nextEpisodeInfo!,
-                              style: context.textTheme.bodySmall?.copyWith(color: context.colors.primary, fontWeight: FontWeight.w600),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
+                          if ((widget.isFromArchive || showSeriesStatus) && tvShow.status != null)
+                            _buildOutlinedChip(
+                              context,
+                              isReturningSeries ? Icons.play_arrow_outlined : Icons.stop_outlined,
+                              tvShow.status!,
+                              isReturningSeries: isReturningSeries,
                             ),
-                          ),
+                          if (showRemainingEpisodes && tvShow.remainingEpisodes != null && tvShow.remainingEpisodes! > 0)
+                            _buildOutlinedChip(context, Icons.checklist_outlined, '${tvShow.remainingEpisodes} left', spacing: 6),
                         ],
                       ),
                     ],
-                    if (showNextEpisodeDuration && !widget.isFromArchive && tvShow.nextEpisodeRuntime != null && tvShow.nextEpisodeRuntime! > 0) ...[
-                      const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          Icon(Icons.access_time_rounded, size: 14, color: context.colors.primary),
-                          const SizedBox(width: 4),
-                          Text(
-                            '${tvShow.nextEpisodeRuntime} min',
-                            style: context.textTheme.bodySmall?.copyWith(color: context.colors.primary, fontWeight: FontWeight.w600),
-                          ),
-                        ],
-                      ),
-                    ],
-                    if (showRemainingEpisodes && tvShow.remainingEpisodes != null && tvShow.remainingEpisodes! > 0) ...[
-                      const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          Icon(Icons.play_circle_outline_rounded, size: 14, color: context.colors.primary),
-                          const SizedBox(width: 4),
-                          Text(
-                            '${tvShow.remainingEpisodes} remaining',
-                            style: context.textTheme.bodySmall?.copyWith(color: context.colors.primary, fontWeight: FontWeight.w600),
-                          ),
-                        ],
+                    if (hasNextEpisodeInfo) ...[
+                      const SizedBox(height: 10),
+                      NextEpisodeBox(
+                        nextEpisodeInfo: ' ${tvShow.nextEpisodeInfo!}',
+                        runtime: hasNextEpisodeDuration ? tvShow.nextEpisodeRuntime : null,
                       ),
                     ],
                   ],
@@ -156,6 +115,37 @@ class _TvShowCardState extends State<TvShowCard> with AutomaticKeepAliveClientMi
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildOutlinedChip(
+    BuildContext context,
+    IconData? icon,
+    String label, {
+    double? iconSize = 14,
+    double? spacing = 4,
+    isReturningSeries = false,
+  }) {
+    final Color outlineColor = isReturningSeries ? context.colors.tertiary.withValues(alpha: 0.7) : context.colors.outlineVariant;
+    final Color foregroundColor = isReturningSeries ? context.colors.tertiary.withValues(alpha: 0.9) : context.colors.onSurfaceVariant;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(50),
+        border: Border.all(color: outlineColor),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: iconSize, color: foregroundColor),
+          SizedBox(width: spacing),
+          Text(
+            label,
+            style: context.textTheme.labelSmall?.copyWith(color: foregroundColor, fontWeight: FontWeight.w500),
+          ),
+        ],
       ),
     );
   }

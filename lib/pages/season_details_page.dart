@@ -9,6 +9,7 @@ import '../redux/app_state.dart';
 import '../widget/episode_tile.dart';
 import '../widget/watching_progress_card.dart';
 import '../util/theme_extension.dart';
+import '../util/widgets/segmented_widget_list.dart';
 
 class SeasonDetailsPage extends StatefulWidget {
   final int tvShowId;
@@ -94,18 +95,11 @@ class _SeasonDetailsPageState extends State<SeasonDetailsPage> {
                     child: Column(
                       children: [
                         WatchingProgressCard(watchedCount: watchedCount, totalCount: totalCount, progress: progress),
-                        Card(
-                          margin: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-                          clipBehavior: Clip.antiAlias,
-                          child: ListView.separated(
-                            padding: EdgeInsets.zero,
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+                          child: SegmentedWidgetList(
                             key: const ValueKey('list'),
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            itemCount: episodes.length,
-                            separatorBuilder: (context, index) => Divider(),
-                            itemBuilder: (context, index) {
-                              final episode = episodes[index];
+                            children: episodes.map((episode) {
                               final isWatched = watchedIds.contains(episode.id);
 
                               return EpisodeTile(
@@ -129,7 +123,7 @@ class _SeasonDetailsPageState extends State<SeasonDetailsPage> {
                                         }
                                       },
                               );
-                            },
+                            }).toList(),
                           ),
                         ),
                       ],

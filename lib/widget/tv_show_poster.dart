@@ -10,7 +10,7 @@ class TvShowPoster extends StatelessWidget {
   final double height;
   final double borderRadius;
 
-  const TvShowPoster({super.key, required this.tvShow, this.width = 100, this.height = 180, this.borderRadius = 8});
+  const TvShowPoster({super.key, required this.tvShow, this.width = 100, this.height = 180, this.borderRadius = 16});
 
   @override
   Widget build(BuildContext context) {
@@ -19,13 +19,7 @@ class TvShowPoster extends StatelessWidget {
 
   Widget _buildImage(BuildContext context) {
     if (tvShow?.posterBytes != null) {
-      return Image.memory(
-        tvShow!.posterBytes!,
-        width: width,
-        height: height,
-        fit: BoxFit.cover,
-        gaplessPlayback: true,
-      );
+      return Image.memory(tvShow!.posterBytes!, width: width, height: height, fit: BoxFit.cover, gaplessPlayback: true);
     } else if (tvShow?.posterPath != null) {
       return Image.network(
         '${ApiConfigs.imageBaseUrl}${tvShow!.posterPath}',
@@ -41,11 +35,6 @@ class TvShowPoster extends StatelessWidget {
   }
 
   Widget _buildPlaceholder(BuildContext context) {
-    return Container(
-      width: width,
-      height: height,
-      color: context.colors.surfaceContainerHighest,
-      child: const Icon(Icons.movie_outlined),
-    );
+    return Container(width: width, height: height, color: context.colors.surfaceContainerHighest, child: const Icon(Icons.movie_outlined));
   }
 }

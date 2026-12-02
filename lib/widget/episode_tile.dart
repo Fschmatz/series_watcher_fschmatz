@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../entity/episode.dart';
-import '../util/utils_functions.dart';
 import '../util/theme_extension.dart';
+import '../util/utils_functions.dart';
 
 class EpisodeTile extends StatelessWidget {
   final Episode episode;
@@ -37,10 +37,7 @@ class EpisodeTile extends StatelessWidget {
                       if (episode.runtime != null && episode.runtime! > 0) ...[
                         Icon(Icons.access_time_outlined, size: 12, color: context.colors.onSurfaceVariant),
                         const SizedBox(width: 6),
-                        Text(
-                          '${episode.runtime} min',
-                          style: context.textTheme.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
-                        ),
+                        Text('${episode.runtime} min', style: context.textTheme.bodySmall?.copyWith(color: context.colors.onSurfaceVariant)),
                       ],
                     ],
                   ),
@@ -100,16 +97,13 @@ class EpisodeTile extends StatelessWidget {
           Text(
             (episode.overview == null || episode.overview!.isEmpty) ? 'No overview available' : episode.overview!,
             style: TextStyle(color: isWatched ? Colors.grey : null),
-            maxLines: 3,
+            maxLines: 5,
             overflow: TextOverflow.ellipsis,
           ),
         ],
       ),
       trailing: IconButton(
-        icon: Icon(
-          isWatched ? Icons.check_circle : Icons.radio_button_unchecked,
-          color: isWatched ? Colors.grey : context.colors.primary,
-        ),
+        icon: Icon(isWatched ? Icons.check_circle : Icons.radio_button_unchecked, color: isWatched ? Colors.grey : context.colors.primary),
         onPressed: onTap,
       ),
     );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../util/theme_extension.dart';
 
 class WatchingProgressCard extends StatelessWidget {
@@ -16,7 +17,7 @@ class WatchingProgressCard extends StatelessWidget {
     return Container(
       margin: margin ?? const EdgeInsets.fromLTRB(16, 16, 16, 4),
       padding: const EdgeInsets.all(16.0),
-      decoration: BoxDecoration(color: context.colors.surfaceContainerHigh, borderRadius: BorderRadius.circular(20)),
+      decoration: BoxDecoration(color: context.colors.surfaceContainerHigh, borderRadius: BorderRadius.circular(16)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

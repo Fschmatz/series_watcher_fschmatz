@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import '../enum/sync_mode.dart';
 import '../redux/actions.dart';
 import '../util/toast_utils.dart';
-import 'app_parameter_value.dart';
+import '../util/widgets/app_parameter_value.dart';
 
 class SyncTile extends StatelessWidget {
   final bool isSyncing;

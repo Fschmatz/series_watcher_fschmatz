@@ -9,19 +9,20 @@ class AppConstants {
   static const String lastSyncDateAppParameter = "lastSyncDate";
   static const String lastSyncWatchlistDateAppParameter = "lastSyncWatchlistDate";
   static const String lastSyncActiveDateAppParameter = "lastSyncActiveDate";
-  static const String showNextEpisodeNameAppParameter = "showNextEpisodeName";
+  static const String showNextEpisodeInfoAppParameter = "showNextEpisodeName";
   static const String showNextEpisodeDurationAppParameter = "showNextEpisodeDuration";
   static const String showRemainingEpisodesAppParameter = "showRemainingEpisodes";
   static const String showSeriesStatusAppParameter = "showSeriesStatus";
+  static const String showBlurredBackgroundOnDetailsAppParameter = "showBlurredBackgroundOnDetails";
 
   // STRINGS
-  static const String appVersion = "1.4.11";
+  static const String appVersion = "1.4.13";
   static const String backupFileName = "series_watcher_backup";
   static const String appName = "Series Watcher Fschmatz";
   static const String appNameHomePage = "Series Watcher";
   static const String repositoryLink = "https://github.com/Fschmatz/series_watcher_fschmatz";
   static const String changelogCurrent =
-  '''
+      '''
 $appVersion
 - Add image to widget
 - UI changes

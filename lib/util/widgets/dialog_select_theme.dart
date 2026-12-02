@@ -1,7 +1,7 @@
 import 'package:easy_dynamic_theme/easy_dynamic_theme.dart';
 import 'package:flutter/material.dart';
 
-import '../util/theme_extension.dart';
+import '../theme_extension.dart';
 
 class DialogSelectTheme extends StatefulWidget {
   const DialogSelectTheme({super.key});

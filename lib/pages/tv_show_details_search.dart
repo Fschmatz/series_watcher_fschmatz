@@ -5,12 +5,13 @@ import '../entity/tv_show.dart';
 import '../redux/actions.dart';
 import '../redux/app_state.dart';
 import '../service/tv_service.dart';
+import '../util/theme_extension.dart';
 import '../util/toast_utils.dart';
 import '../util/utils_functions.dart';
+import '../util/widgets/segmented_widget_list.dart';
 import '../widget/metadata_badge.dart';
 import '../widget/season_tile.dart';
 import '../widget/tv_show_poster.dart';
-import '../util/theme_extension.dart';
 
 class TvShowDetailsSearch extends StatefulWidget {
   final int tvShowId;
@@ -135,18 +136,17 @@ class _TvShowDetailsSearchState extends State<TvShowDetailsSearch> {
                         ],
                       ),
                       const SizedBox(height: 24),
-                      Row(
-                        children: [
-                          Icon(Icons.subject_rounded, size: 20, color: context.colors.secondary),
-                          const SizedBox(width: 8),
-                          Text(
-                            'Overview',
-                            style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: context.colors.onSurface),
-                          ),
-                        ],
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                        child: Text(
+                          'Overview',
+                          style: Theme.of(
+                            context,
+                          ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.primary),
+                        ),
                       ),
-                      const SizedBox(height: 12),
                       Card(
+                        margin: EdgeInsets.zero,
                         child: Padding(
                           padding: const EdgeInsets.all(16.0),
                           child: Column(
@@ -160,65 +160,50 @@ class _TvShowDetailsSearchState extends State<TvShowDetailsSearch> {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 24),
+
                       if (seasons.isNotEmpty) ...[
-                        Row(
-                          children: [
-                            Icon(Icons.tv_outlined, size: 20, color: context.colors.secondary),
-                            const SizedBox(width: 8),
-                            Text(
-                              'Seasons',
-                              style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: context.colors.onSurface),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 12),
-                        Card(
-                          clipBehavior: Clip.antiAlias,
-                          child: Column(
-                            children: [
-                              for (int i = 0; i < seasons.length; i++) ...[
-                                if (i > 0) Divider(),
-                                Padding(
-                                  key: ValueKey(seasons[i].id ?? seasons[i].seasonNumber),
-                                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                                  child: SeasonTile(season: seasons[i]),
-                                ),
-                              ],
-                            ],
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+                          child: Text(
+                            'Seasons',
+                            style: Theme.of(
+                              context,
+                            ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.primary),
                           ),
+                        ),
+                        SegmentedWidgetList(
+                          children: [
+                            for (final season in seasons)
+                              Padding(
+                                key: ValueKey(season.id ?? season.seasonNumber),
+                                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                                child: SeasonTile(season: season),
+                              ),
+                          ],
                         ),
                       ],
                       if (specials.isNotEmpty) ...[
-                        const SizedBox(height: 24),
-                        Row(
-                          children: [
-                            Icon(Icons.stars_outlined, size: 20, color: context.colors.secondary),
-                            const SizedBox(width: 8),
-                            Text(
-                              'Specials',
-                              style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: context.colors.onSurface),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 12),
-                        Card(
-                          clipBehavior: Clip.antiAlias,
-                          child: Column(
-                            children: [
-                              for (int i = 0; i < specials.length; i++) ...[
-                                if (i > 0) Divider(),
-                                Padding(
-                                  key: ValueKey(specials[i].id ?? specials[i].seasonNumber),
-                                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                                  child: SeasonTile(season: specials[i]),
-                                ),
-                              ],
-                            ],
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+                          child: Text(
+                            'Specials',
+                            style: Theme.of(
+                              context,
+                            ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.primary),
                           ),
                         ),
+                        SegmentedWidgetList(
+                          children: [
+                            for (final special in specials)
+                              Padding(
+                                key: ValueKey(special.id ?? special.seasonNumber),
+                                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                                child: SeasonTile(season: special),
+                              ),
+                          ],
+                        ),
                       ],
-                      const SizedBox(height: 72),
+                      const SizedBox(height: 75),
                     ],
                   ),
                 ),

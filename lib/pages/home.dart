@@ -7,11 +7,11 @@ import '../pages/search_page.dart';
 import '../redux/app_state.dart';
 import '../redux/selectors.dart';
 import '../util/app_constants.dart';
+import '../util/theme_extension.dart';
 import '../widget/tv_show_card.dart';
 import 'history_page.dart';
 import 'settings.dart';
 import 'tv_show_details.dart';
-import '../util/theme_extension.dart';
 
 class Home extends StatelessWidget {
   const Home({super.key});
@@ -20,10 +20,7 @@ class Home extends StatelessWidget {
   Widget build(BuildContext context) {
     final tvShows = context.select(selectActiveTvShows);
     final isLoading = context.select((state) => state.isLoadingShows);
-    final showNextEpisodeInfo = context.select((state) => selectParameterValueByKeyAsBoolean(state, AppConstants.showNextEpisodeNameAppParameter));
-    final showNextEpisodeDuration = context.select(
-      (state) => selectParameterValueByKeyAsBoolean(state, AppConstants.showNextEpisodeDurationAppParameter),
-    );
+    final showNextEpisodeInfo = context.select((state) => selectParameterValueByKeyAsBoolean(state, AppConstants.showNextEpisodeInfoAppParameter));
     final showRemainingEpisodes = context.select(
       (state) => selectParameterValueByKeyAsBoolean(state, AppConstants.showRemainingEpisodesAppParameter),
     );
@@ -116,6 +113,7 @@ class Home extends StatelessWidget {
             ? const Center(key: ValueKey('empty'), child: Text('No series saved yet'))
             : ListView.builder(
                 key: const ValueKey('list'),
+                padding: EdgeInsets.only(bottom: 75),
                 itemCount: tvShows.length,
                 itemBuilder: (context, index) {
                   final tvShow = tvShows[index];
@@ -124,7 +122,6 @@ class Home extends StatelessWidget {
                     key: ValueKey(tvShow.id),
                     tvShow: tvShow,
                     showNextEpisodeInfo: showNextEpisodeInfo,
-                    showNextEpisodeDuration: showNextEpisodeDuration,
                     showRemainingEpisodes: showRemainingEpisodes,
                     showSeriesStatus: showSeriesStatus,
                     onTap: () {

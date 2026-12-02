@@ -140,6 +140,7 @@ class _DiscoveryPageState extends State<DiscoveryPage> with SingleTickerProvider
           return ListView.builder(
             key: PageStorageKey('discovery_list_${_tabController.index}'),
             itemCount: currentList.length,
+            padding: EdgeInsets.only(top: 4, bottom: 75),
             itemBuilder: (context, index) {
               final tvShow = currentList[index];
               return TvShowCardSearch(
