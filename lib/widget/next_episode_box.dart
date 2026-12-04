@@ -18,7 +18,7 @@ class NextEpisodeBox extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(color: context.colors.secondaryContainer.withValues(alpha: 0.8), borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(color: context.colors.secondaryContainer.withValues(alpha: 0.6), borderRadius: BorderRadius.circular(16)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -33,7 +33,7 @@ class NextEpisodeBox extends StatelessWidget {
           ],
           if ((code != null && code.isNotEmpty) || runtime != null)
             Wrap(
-              spacing: 6,
+              spacing: 8,
               runSpacing: 6,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [

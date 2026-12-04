@@ -7,7 +7,7 @@ import '../util/theme_extension.dart';
 class TvShowPoster extends StatelessWidget {
   final TvShow? tvShow;
   final double width;
-  final double height;
+  final double? height;
   final double borderRadius;
 
   const TvShowPoster({super.key, required this.tvShow, this.width = 100, this.height = 180, this.borderRadius = 16});

@@ -7,11 +7,10 @@ import '../redux/app_state.dart';
 import '../service/tv_service.dart';
 import '../util/theme_extension.dart';
 import '../util/toast_utils.dart';
-import '../util/utils_functions.dart';
-import '../util/widgets/segmented_widget_list.dart';
-import '../widget/metadata_badge.dart';
+import '../util/widgets/section_segmented_widget_list.dart';
 import '../widget/season_tile.dart';
-import '../widget/tv_show_poster.dart';
+import '../widget/tv_show_details_header.dart';
+import '../widget/tv_show_overview_card.dart';
 
 class TvShowDetailsSearch extends StatefulWidget {
   final int tvShowId;
@@ -56,9 +55,7 @@ class _TvShowDetailsSearchState extends State<TvShowDetailsSearch> {
   Widget build(BuildContext context) {
     final savedShows = context.select((AppState state) => state.tvShows);
     Future<void> onSaveShow(TvShow show) => StoreProvider.dispatchAndWait(context, SaveTvShowAction(show));
-
     final isSaved = savedShows.any((s) => s.id == widget.tvShowId);
-
     final seasons = _tvShow?.seasons?.where((s) => s.seasonNumber != 0).toList() ?? [];
     final specials = _tvShow?.seasons?.where((s) => s.seasonNumber == 0).toList() ?? [];
 
@@ -85,7 +82,7 @@ class _TvShowDetailsSearchState extends State<TvShowDetailsSearch> {
                   }
                 }
               },
-              icon: const Icon(Icons.add),
+              icon: const Icon(Icons.add_outlined),
               label: const Text("Save Show"),
             )
           : null,
@@ -100,78 +97,27 @@ class _TvShowDetailsSearchState extends State<TvShowDetailsSearch> {
                     children: [
                       Text(
                         _tvShow?.name ?? '',
-                        style: context.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold, color: context.colors.onSurface),
+                        style: context.textTheme.headlineLarge?.copyWith(fontWeight: FontWeight.bold, color: context.colors.onSurface),
                       ),
                       const SizedBox(height: 16),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+
+                      TvShowDetailsHeader(tvShow: _tvShow),
+
+                      const SizedBox(height: 16),
+
+                      SectionSegmentedWidgetList(
+                        padding: EdgeInsets.zero,
+                        title: 'Overview',
                         children: [
-                          Card(
-                            clipBehavior: Clip.antiAlias,
-                            child: TvShowPoster(tvShow: _tvShow, width: 110, height: 165),
-                          ),
-                          const SizedBox(width: 16),
-                          Expanded(
-                            child: SizedBox(
-                              height: 165,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                                children: [
-                                  MetadataBadge(
-                                    icon: Icons.star_rounded,
-                                    label: 'Rating',
-                                    value: _tvShow?.voteAverage != null ? '${_tvShow!.voteAverage!.toStringAsFixed(1)} / 10' : 'N/A',
-                                  ),
-                                  MetadataBadge(icon: Icons.info_outline, label: 'Status', value: _tvShow?.status ?? 'Unknown'),
-                                  MetadataBadge(
-                                    icon: Icons.calendar_today_outlined,
-                                    label: 'First Air',
-                                    value: UtilsFunctions.formatDate(_tvShow?.firstAirDate),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
+                          TvShowOverviewCard(overview: _tvShow?.overview),
                         ],
-                      ),
-                      const SizedBox(height: 24),
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                        child: Text(
-                          'Overview',
-                          style: Theme.of(
-                            context,
-                          ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.primary),
-                        ),
-                      ),
-                      Card(
-                        margin: EdgeInsets.zero,
-                        child: Padding(
-                          padding: const EdgeInsets.all(16.0),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                _tvShow?.overview ?? 'No overview available',
-                                style: context.textTheme.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant, height: 1.5),
-                              ),
-                            ],
-                          ),
-                        ),
                       ),
 
                       if (seasons.isNotEmpty) ...[
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
-                          child: Text(
-                            'Seasons',
-                            style: Theme.of(
-                              context,
-                            ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.primary),
-                          ),
-                        ),
-                        SegmentedWidgetList(
+                        const SizedBox(height: 16),
+                        SectionSegmentedWidgetList(
+                          padding: EdgeInsets.zero,
+                          title: 'Seasons',
                           children: [
                             for (final season in seasons)
                               Padding(
@@ -183,16 +129,11 @@ class _TvShowDetailsSearchState extends State<TvShowDetailsSearch> {
                         ),
                       ],
                       if (specials.isNotEmpty) ...[
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
-                          child: Text(
-                            'Specials',
-                            style: Theme.of(
-                              context,
-                            ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.primary),
-                          ),
-                        ),
-                        SegmentedWidgetList(
+                        const SizedBox(height: 16),
+
+                        SectionSegmentedWidgetList(
+                          padding: EdgeInsets.zero,
+                          title: 'Specials',
                           children: [
                             for (final special in specials)
                               Padding(

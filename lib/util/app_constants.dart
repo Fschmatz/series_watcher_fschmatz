@@ -16,7 +16,7 @@ class AppConstants {
   static const String showBlurredBackgroundOnDetailsAppParameter = "showBlurredBackgroundOnDetails";
 
   // STRINGS
-  static const String appVersion = "1.4.13";
+  static const String appVersion = "1.4.14";
   static const String backupFileName = "series_watcher_backup";
   static const String appName = "Series Watcher Fschmatz";
   static const String appNameHomePage = "Series Watcher";

@@ -80,7 +80,7 @@ class SettingsState extends State<Settings> {
             children: [
               SettingsSwitch(
                 title: "Show next episode info",
-                subtitle: "Show next episode name on card",
+                subtitle: "Show next episode info on card",
                 parameterKey: AppConstants.showNextEpisodeInfoAppParameter,
                 defaultValue: true,
               ),
@@ -92,7 +92,7 @@ class SettingsState extends State<Settings> {
               ),
               SettingsSwitch(
                 title: "Show series status",
-                subtitle: "Show series status (e.g. Returning Series) on card",
+                subtitle: "Show series status on card",
                 parameterKey: AppConstants.showSeriesStatusAppParameter,
                 defaultValue: false,
               ),
