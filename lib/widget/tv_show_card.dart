@@ -41,12 +41,14 @@ class _TvShowCardState extends State<TvShowCard> with AutomaticKeepAliveClientMi
     final showNextEpisodeInfo = widget.showNextEpisodeInfo;
     final showRemainingEpisodes = widget.showRemainingEpisodes;
     final showSeriesStatus = widget.showSeriesStatus;
-    final double posterWidth = widget.isFromArchive ? 81 : 95;
+    final double posterWidth = widget.isFromArchive ? 75 : 100;
     final hasTopChips =
         ((widget.isFromArchive || showSeriesStatus) && tvShow.status != null) ||
         (showRemainingEpisodes && tvShow.remainingEpisodes != null && tvShow.remainingEpisodes! > 0);
     final hasNextEpisodeInfo = showNextEpisodeInfo && !widget.isFromArchive && tvShow.nextEpisodeInfo != null;
     final hasNextEpisodeDuration = !widget.isFromArchive && tvShow.nextEpisodeRuntime != null && tvShow.nextEpisodeRuntime! > 0;
+    final countTotalWatchedEpisodes = tvShow.numberOfEpisodes! - tvShow.remainingEpisodes!;
+    final textWatchedAgainstTotal = "$countTotalWatchedEpisodes/${tvShow.numberOfEpisodes}";
 
     return Card(
       margin: AppConstants.marginSeriesCards,
@@ -80,7 +82,8 @@ class _TvShowCardState extends State<TvShowCard> with AutomaticKeepAliveClientMi
                           [
                             if ((widget.isFromArchive || showSeriesStatus) && tvShow.status != null) tvShow.status!,
                             if (showRemainingEpisodes && tvShow.remainingEpisodes != null && tvShow.remainingEpisodes! > 0)
-                              '${tvShow.remainingEpisodes} Remaining',
+                              '${tvShow.remainingEpisodes} left',
+                            if (showRemainingEpisodes && tvShow.remainingEpisodes != null) textWatchedAgainstTotal,
                           ].join(' • '),
                           style: context.textTheme.labelSmall?.copyWith(color: context.colors.onSurfaceVariant, fontWeight: FontWeight.w600),
                           maxLines: 1,
@@ -89,7 +92,7 @@ class _TvShowCardState extends State<TvShowCard> with AutomaticKeepAliveClientMi
                       ],
 
                       if (hasNextEpisodeInfo) ...[
-                        const SizedBox(height: 8),
+                        const SizedBox(height: 10),
                         NextEpisodeBox(
                           nextEpisodeInfo: ' ${tvShow.nextEpisodeInfo!}',
                           runtime: hasNextEpisodeDuration ? tvShow.nextEpisodeRuntime : null,

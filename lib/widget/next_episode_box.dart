@@ -18,7 +18,7 @@ class NextEpisodeBox extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(color: context.colors.secondaryContainer.withValues(alpha: 0.6), borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(color: context.colors.secondaryContainer.withValues(alpha: 0.5), borderRadius: BorderRadius.circular(16)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -33,30 +33,24 @@ class NextEpisodeBox extends StatelessWidget {
           ],
           if ((code != null && code.isNotEmpty) || runtime != null)
             Wrap(
-              spacing: 8,
+              spacing: 0,
               runSpacing: 6,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                if (code != null && code.isNotEmpty) _buildBadge(context, Icons.event_outlined, code),
-                if (runtime != null) _buildBadge(context, Icons.access_time_outlined, '$runtime min'),
+                if (code != null && code.isNotEmpty)
+                  Text(
+                    code,
+                    style: context.textTheme.labelSmall?.copyWith(color: context.colors.onSecondaryContainer, fontWeight: FontWeight.w600),
+                  ),
+                if (runtime != null)
+                  Text(
+                    ' • $runtime min',
+                    style: context.textTheme.labelSmall?.copyWith(color: context.colors.onSurfaceVariant, fontWeight: FontWeight.w600),
+                  ),
               ],
             ),
         ],
       ),
-    );
-  }
-
-  Widget _buildBadge(BuildContext context, IconData icon, String label) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 14, color: context.colors.onSecondaryContainer),
-        const SizedBox(width: 4),
-        Text(
-          label,
-          style: context.textTheme.labelSmall?.copyWith(color: context.colors.onSecondaryContainer, fontWeight: FontWeight.w600),
-        ),
-      ],
     );
   }
 }

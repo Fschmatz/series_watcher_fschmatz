@@ -33,11 +33,7 @@ class TvShowDetailsHeader extends StatelessWidget {
                   value: tvShow?.voteAverage != null ? '${tvShow!.voteAverage!.toStringAsFixed(1)} / 10' : 'N/A',
                 ),
                 MetadataBadge(icon: Icons.info_outline, label: 'Status', value: tvShow?.status ?? 'Unknown'),
-                MetadataBadge(
-                  icon: Icons.calendar_today_outlined,
-                  label: 'First Air',
-                  value: UtilsFunctions.formatDate(tvShow?.firstAirDate),
-                ),
+                MetadataBadge(icon: Icons.calendar_today_outlined, label: 'First Air', value: UtilsFunctions.formatDate(tvShow?.firstAirDate)),
               ],
             ),
           ),

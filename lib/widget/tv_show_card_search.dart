@@ -22,7 +22,7 @@ class TvShowCardSearch extends StatelessWidget {
         onTap: onTap,
         child: Row(
           children: [
-            TvShowPoster(tvShow: tvShow, width: 95, height: 135),
+            TvShowPoster(tvShow: tvShow, width: 100, height: null),
             const SizedBox(width: 16),
             Expanded(
               child: Padding(
